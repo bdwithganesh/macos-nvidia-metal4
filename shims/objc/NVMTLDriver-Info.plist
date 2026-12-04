@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Compile-only shell plist for NVMTLDriver.bundle (shims/objc/NVMTLDeviceShim.m).
+  Shape copied from C:src/drivers/nvidia-metal-drivers-macos/NVMTLDriver/Info.plist,
+  the shipping driver bundle. Version strings are 0.0.0-shim so a shell bundle can
+  never be mistaken for a driver build.
+
+  MetalPluginName / MetalPluginClassName / MetalStatisticsName are NOT bundle keys:
+  the C build advertises them from the NVAccelerator kext IOKit personality
+  (NVAccelerator/Info.plist: MetalPluginName=NVMTLDriver,
+  MetalPluginClassName=NVMTLDevice, MetalStatisticsName=NVMTLDriver). Adding them
+  here would not make Metal read them. See docs/objc-shims.md section 4.
+-->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>NVMTLDriver</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.local.macosdevicelab.NVMTLDriver</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>NVMTLDriver</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.0.0-shim</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.0-shim</string>
+	<key>CFBundleGetInfoString</key>
+	<string>compile-only ObjC shell; device surface NOT WIRED</string>
+	<key>NSPrincipalClass</key>
+	<string>NVMTLDevice</string>
+</dict>
+</plist>

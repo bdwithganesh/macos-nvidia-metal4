@@ -1,0 +1,17 @@
+[package]
+name = "nvgsp-va"
+description = "GPU VA arena page-table planner (2 MiB / 64 KiB), journaled owner remap and range ownership ported from NVGspCore/NVGspArenaMap.hpp and NVGspControl.cpp arena logic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+default = ["std"]
+# `std` is the default so `cargo test` and downstream std users are unchanged.
+# With it off the crate is `#![no_std]` and uses `core` + `alloc` only; see
+# docs/PORT-nostd.md.
+std = []
+
+[dependencies]

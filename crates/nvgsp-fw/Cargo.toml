@@ -1,0 +1,16 @@
+[package]
+name = "nvgsp-fw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Safe no_std port of NVIDIA GSP firmware/VBIOS/WPR/package/GMC parsing logic (NVGspCore)"
+
+[lib]
+name = "nvgsp_fw"
+path = "src/lib.rs"
+
+# The core is `#![no_std]` and allocation-free. Integration tests (tests/)
+# are ordinary std test binaries and need no feature.
+[features]
+default = []

@@ -1,0 +1,11 @@
+IOInterruptSpecifiers
+NVMSIProbe %s: cap=0x%x ctrl=0x%x addr=%08x%08x data=0x%x cmd=0x%x\n
+NVMSIProbe-addr-hi
+NVMSIProbe-addr-lo
+NVMSIProbe-cap
+NVMSIProbe-command
+NVMSIProbe-ctrl
+NVMSIProbe-data
+NVMSIProbe-spec%u
+NVMSIProbe-spec-count
+NVMSIProbe-vendor-device

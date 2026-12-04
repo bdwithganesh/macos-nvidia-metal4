@@ -1,0 +1,10 @@
+[package]
+name = "nvmtl-core"
+description = "Pure logic of the NVIDIA Metal driver: compiler cache keys and .nak manifests, dispatch/texture limit validation, copy-engine and compute method-word encoding, QMD construction, resource push layouts, TIC/TSC descriptor bitfields, tile/block-linear layout math, Metal 4 argument tables, and NVGspControl request/selector layouts. Ported from NVMTLDriver/{NVMTLCompiler.m,NVMTLDevice.m,NVMTL4.m,NVMTLGsp.m,NVMTLTexHw.m}"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]

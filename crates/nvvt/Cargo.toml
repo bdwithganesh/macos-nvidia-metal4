@@ -1,0 +1,31 @@
+[package]
+name = "nvvt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Safe Rust port of the NVVTDecoder VideoToolbox plug-in: decoder session state machine for H.264 and HEVC, format-description policy, codec-set registration and the NVDEC hand-off structs"
+
+[lib]
+name = "nvvt"
+path = "src/lib.rs"
+
+# The plug-in drives the NVDEC bitstream hand-off through the parsers and
+# method builders that are already ported in `nvgsp-video`; this crate does not
+# duplicate them (see docs/PORT-nvvt.md, "Dependencies").
+[dependencies]
+nvgsp-video = { path = "../nvgsp-video" }
+
+# Line-by-line port style: explicit index loops, long argument lists and
+# register-constant digit grouping are kept so both sources read side by side.
+[lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+unusual_byte_groupings = "allow"
+possible_missing_else = "allow"
+derivable_impls = "allow"
+needless_late_init = "allow"
+manual_memcpy = "allow"
+collapsible_if = "allow"
+field_reassign_with_default = "allow"

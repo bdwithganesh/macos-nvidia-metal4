@@ -1,0 +1,39 @@
+# Clippy policy (docs/HARDENING.md).
+#
+# Keep this file parseable by the pinned clippy (rust-toolchain.toml): an
+# unknown key makes every clippy invocation fail before it lints anything.
+
+# The C ABI is the deliverable for the nv-ffi-* crates. Clippy must still be
+# allowed to suggest a signature change on a Rust-side helper; the FFI surface
+# itself is checked by tests/header_agreement.rs, not by this switch.
+avoid-breaking-exported-api = false
+
+# Workspace `rust-version`; keeps suggestions inside the declared MSRV.
+msrv = "1.85"
+
+# C ports legitimately have long argument lists (register blocks, command
+# descriptors). 12 covers the real maximum in the tree without making the lint
+# meaningless; a new 13-argument function is a design smell worth a review.
+too-many-arguments-threshold = 12
+
+# Type aliases are used to name hardware register structs; a high threshold
+# avoids noise while still catching accidental 10-level generics.
+type-complexity-threshold = 500
+
+# If a crate enables the restriction lints `unwrap_used`, `expect_used` or
+# `panic`, tests must be exempt or every fixture trips the lint. The production
+# audit (scripts/audit-symbols.ps1) is the gate that excludes tests explicitly.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+
+# Libraries must return an error; only a process entry point (xtask) may exit.
+# Clippy's `disallowed_methods` lint is allow-by-default, so CI enables it with
+# `-W clippy::disallowed_methods` (the ratchet baseline records xtask's one
+# legitimate call). Do not add `Option::unwrap`/`Result::unwrap` here: that
+# would flag all 76 production occurrences and, more importantly, would need
+# per-crate opt-out that a workspace-wide config cannot express. The symbol
+# audit owns unwrap/expect instead.
+disallowed-methods = [
+    { path = "std::process::exit", reason = "libraries must return an error; only a binary entry point may terminate the process" },
+]

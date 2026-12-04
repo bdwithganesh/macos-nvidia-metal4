@@ -1,0 +1,21 @@
+module version=2 types=5 values=2 globals=0 functions=1 md=0 named=0
+type 0 void bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 1 int bits=32 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 2 func bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 3 ptr bits=0 elem=1 count=0 as=0 packed=0 vararg=0 name=- members=
+type 4 ptr bits=0 elem=2 count=0 as=0 packed=0 vararg=0 name=- members=
+mvalue 0 function type=4 ival=0
+mvalue 1 cint type=1 ival=1
+function 0 name= type=2 proto=0 value=0 nargs=0 first_arg=2 nblocks=1 ninsts=8 nvalues=6
+ fvalue 2 inst type=1 ival=0 inst=0
+ fvalue 3 inst type=1 ival=0 inst=1
+ fvalue 4 inst type=1 ival=0 inst=4
+ fvalue 5 inst type=1 ival=0 inst=5
+ inst 0 freeze sub=0 type=1 nops=1 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=2 bb=0 ops=1 blocks= idx=
+ inst 1 unop sub=7 type=1 nops=1 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=3 bb=0 ops=2 blocks= idx=
+ inst 2 switch sub=0 type=-1 nops=2 nblocks=2 nidx=0 align=0 flags=0 callee=0 value=-1 bb=0 ops=3,0 blocks=0,1 idx=
+ inst 3 unreachable sub=0 type=-1 nops=0 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=-1 bb=1 ops= blocks= idx=
+ inst 4 atomicrmw sub=0 type=1 nops=2 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=4 bb=2 ops=4,4 blocks= idx=
+ inst 5 cmpxchg sub=0 type=1 nops=3 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=5 bb=2 ops=5,5,5 blocks= idx=
+ inst 6 fence sub=0 type=-1 nops=0 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=-1 bb=2 ops= blocks= idx=
+ inst 7 call sub=0 type=0 nops=1 nblocks=0 nidx=0 align=0 flags=0 callee=2 value=-1 bb=2 ops=0 blocks= idx=

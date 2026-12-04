@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="macos-nvidia-metal4: an RTX 4080 driver core for macOS, written in Rust">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070a"/>
+      <stop offset="0.55" stop-color="#0b1410"/>
+      <stop offset="1" stop-color="#0a0f1c"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#d9ffe0"/>
+      <stop offset="1" stop-color="#8be9a0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#76b900"/>
+      <stop offset="0.5" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#f74c00"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.82" cy="0.3" r="0.45">
+      <stop offset="0" stop-color="#76b900" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#76b900" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="1" r="0.5">
+      <stop offset="0" stop-color="#2563eb" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+  <rect width="1280" height="400" fill="url(#glow1)"/>
+  <rect width="1280" height="400" fill="url(#glow2)"/>
+
+  <!-- GPU die illustration -->
+  <g transform="translate(905 70)">
+    <rect x="0" y="0" width="260" height="260" rx="26" fill="#0d1a12" stroke="#76b900" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="28" y="28" width="204" height="204" rx="14" fill="#101f16" stroke="#76b900" stroke-opacity="0.25"/>
+    <g fill="#76b900" fill-opacity="0.18" stroke="#76b900" stroke-opacity="0.5">
+      <rect x="44" y="44" width="52" height="52" rx="6"/>
+      <rect x="104" y="44" width="52" height="52" rx="6"/>
+      <rect x="164" y="44" width="52" height="52" rx="6"/>
+      <rect x="44" y="104" width="52" height="52" rx="6"/>
+      <rect x="164" y="104" width="52" height="52" rx="6"/>
+      <rect x="44" y="164" width="52" height="52" rx="6"/>
+      <rect x="104" y="164" width="52" height="52" rx="6"/>
+      <rect x="164" y="164" width="52" height="52" rx="6"/>
+    </g>
+    <rect x="104" y="104" width="52" height="52" rx="8" fill="#76b900" filter="url(#soft)" opacity="0.7"/>
+    <rect x="104" y="104" width="52" height="52" rx="8" fill="#9be15d"/>
+    <text x="130" y="137" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#08130b">GSP</text>
+    <g stroke="#76b900" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
+      <path d="M-18 50h14M-18 90h14M-18 130h14M-18 170h14M-18 210h14"/>
+      <path d="M264 50h14M264 90h14M264 130h14M264 170h14M264 210h14"/>
+      <path d="M50 -18v14M90 -18v14M130 -18v14M170 -18v14M210 -18v14"/>
+      <path d="M50 264v14M90 264v14M130 264v14M170 264v14M210 264v14"/>
+    </g>
+  </g>
+
+  <!-- Text -->
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">
+    <text x="80" y="112" font-size="20" font-weight="600" letter-spacing="4" fill="#76b900">RTX 4080 · macOS 26 · RUST</text>
+    <text x="78" y="190" font-size="68" font-weight="800" fill="url(#title)">macos-nvidia-metal4</text>
+    <rect x="80" y="212" width="340" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="80" y="262" font-size="26" fill="#c9d4cc">A memory-safe NVIDIA driver core for macOS</text>
+    <text x="80" y="298" font-size="26" fill="#c9d4cc">GSP-RM · Metal 4 · Vulkan (NVK) · NVDEC · 4K60</text>
+  </g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">
+    <rect x="80" y="324" width="178" height="36" rx="18" fill="#76b900" fill-opacity="0.12" stroke="#76b900" stroke-opacity="0.6"/>
+    <text x="169" y="348" text-anchor="middle" fill="#b6f28a">1,872 tests ✓</text>
+    <rect x="272" y="324" width="160" height="36" rx="18" fill="#f74c00" fill-opacity="0.12" stroke="#f74c00" stroke-opacity="0.6"/>
+    <text x="352" y="348" text-anchor="middle" fill="#ffb38a">26 crates</text>
+    <rect x="446" y="324" width="196" height="36" rx="18" fill="#2dd4bf" fill-opacity="0.10" stroke="#2dd4bf" stroke-opacity="0.6"/>
+    <text x="544" y="348" text-anchor="middle" fill="#99f6e4">no_std kext core</text>
+  </g>
+</svg>

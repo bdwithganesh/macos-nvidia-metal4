@@ -1,0 +1,28 @@
+[package]
+name = "nv-ffi-mm"
+description = "C ABI (staticlib/rlib) over nvgsp-mem, nvgsp-va and nvgsp-fifo; implements shims/include/nv_gsp_mem.h, nv_gsp_va.h and nv_gsp_fifo.h"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "nv_ffi_mm"
+path = "src/lib.rs"
+# `staticlib` is what the kext / bundle links; `rlib` is what `cargo test`
+# and downstream Rust crates use.  Both are produced by `cargo build`.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+nvgsp-mem = { path = "../nvgsp-mem" }
+nvgsp-va = { path = "../nvgsp-va" }
+nvgsp-fifo = { path = "../nvgsp-fifo" }
+
+# NOTE ON panic = "abort"
+# ----------------------
+# Cargo profiles are owned by the workspace root, not by members.  The root
+# Cargo.toml sets `panic = "abort"` in `[profile.release]`, so the release
+# staticlib aborts instead of unwinding.  Independently of that, every export
+# here is a plain `extern "C"` function: Rust inserts the abort-on-unwind shim
+# for that ABI, so a panic cannot unwind into C even in a debug build.

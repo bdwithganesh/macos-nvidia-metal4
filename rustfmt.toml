@@ -1,0 +1,11 @@
+# Formatting policy for the port.
+#
+# rustfmt's defaults are the canonical style: 100 columns, reordered imports.
+# Do not add the `ignore` key here: it is an unstable rustfmt option and is
+# silently ignored on the stable toolchain pinned by rust-toolchain.toml.
+#
+# Two dev-only tools are exempt from the CI check for now and are listed in
+# scripts/fmt-skip.txt with the reason. Everything that ships is checked by
+# `scripts/fmt-check.ps1` / `scripts/fmt-check.sh` (cargo fmt -p <crate>
+# -- --check); run `cargo fmt -p <crate>` to remove an exemption.
+edition = "2024"

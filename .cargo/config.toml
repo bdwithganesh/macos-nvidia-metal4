@@ -1,0 +1,18 @@
+# Cargo configuration for the workspace.
+#
+# Profiles live in the root Cargo.toml, not here: Cargo does not read
+# `[profile.*]` from `.cargo/config.toml`. See docs/HARDENING.md for why
+# release has `overflow-checks = true`, `panic = "abort"` and `debug = 1`.
+#
+# Do not add `RUSTFLAGS` here. `-C overflow-checks=on` would apply to build
+# scripts and precompiled dependencies too, and would make the effective
+# profile differ between `cargo build` and an IDE that does not read this file.
+# Profile policy belongs in the manifest so it is visible to every client.
+
+[alias]
+# Convenience entry points. `ci` is intentionally not an alias: the CI
+# scripts are the only place that runs every gate (fmt, clippy ratchet, tests,
+# no_std checks, panic audit) and prints one summary.
+check-workspace = "check --workspace --all-targets"
+test-workspace = "test --workspace"
+clippy-workspace = "clippy --workspace --all-targets -- -D warnings"

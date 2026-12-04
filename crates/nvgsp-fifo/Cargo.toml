@@ -1,0 +1,23 @@
+[package]
+name = "nvgsp-fifo"
+description = "Pure-state GPFIFO ring, fence-wait and ordered-stamp scheduling core ported from NVGspControl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+default = ["std"]
+# `std` is the default so `cargo test` and downstream std users are unchanged.
+# With it off the crate is `#![no_std]`, uses `core` + `alloc` only, and the
+# `std::error::Error` impls are compiled out; see docs/PORT-nostd.md.
+std = []
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"

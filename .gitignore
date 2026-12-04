@@ -1,0 +1,20 @@
+# Build output
+/target/
+**/*.rs.bk
+
+# NVIDIA firmware / binaries must never be committed
+*.bin
+*.rom
+*.fw
+*.kext/
+*.dylib
+*.a
+*.o
+
+# Local evidence, logs and captures
+/docs/evidence/
+*.log
+.DS_Store
+xcuserdata/
+*.xcuserstate
+.env*

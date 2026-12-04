@@ -1,0 +1,10 @@
+[package]
+name = "nvmtl-air"
+description = "AIR/.metallib container parser: universal (fat) slices, header section table, function list entries, module/bitcode ranges and the compiler's linked-module lookup, ported from NVMTLDriver/air/metallib.c and the bitcode wrapper header of bitstream.c"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]

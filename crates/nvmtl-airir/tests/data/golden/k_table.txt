@@ -1,0 +1,128 @@
+module version=2 types=19 values=17 globals=2 functions=1 md=58 named=6
+type 0 int bits=32 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 1 void bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 2 func bits=0 elem=1 count=0 as=0 packed=0 vararg=0 name=- members=
+type 3 ptr bits=0 elem=2 count=0 as=0 packed=0 vararg=0 name=- members=
+type 4 int bits=8 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 5 ptr bits=0 elem=4 count=0 as=0 packed=0 vararg=0 name=- members=
+type 6 struct bits=0 elem=0 count=3 as=0 packed=0 vararg=0 name=- members=0,3,5
+type 7 array bits=0 elem=6 count=0 as=0 packed=0 vararg=0 name=- members=
+type 8 ptr bits=0 elem=7 count=0 as=0 packed=0 vararg=0 name=- members=
+type 9 float bits=32 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 10 array bits=0 elem=9 count=8 as=0 packed=0 vararg=0 name=- members=
+type 11 ptr bits=0 elem=10 count=0 as=2 packed=0 vararg=0 name=- members=
+type 12 ptr bits=0 elem=0 count=0 as=1 packed=0 vararg=0 name=- members=
+type 13 ptr bits=0 elem=9 count=0 as=1 packed=0 vararg=0 name=- members=
+type 14 func bits=0 elem=1 count=3 as=0 packed=0 vararg=0 name=- members=12,13,0
+type 15 ptr bits=0 elem=14 count=0 as=0 packed=0 vararg=0 name=- members=
+type 16 metadata bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 17 int bits=64 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 18 ptr bits=0 elem=9 count=0 as=2 packed=0 vararg=0 name=- members=
+mvalue 0 global type=8 ival=0
+mvalue 1 global type=11 ival=1
+mvalue 2 function type=15 ival=0
+mvalue 3 cint type=0 ival=1
+mvalue 4 cint type=0 ival=4
+mvalue 5 cint type=0 ival=7
+mvalue 6 cint type=0 ival=31
+mvalue 7 cint type=0 ival=128
+mvalue 8 cint type=0 ival=8
+mvalue 9 cint type=0 ival=16
+mvalue 10 cint type=0 ival=2
+mvalue 11 cint type=0 ival=5
+mvalue 12 cnull type=0 ival=0
+mvalue 13 cint type=0 ival=3
+mvalue 14 cnull type=17 ival=0
+mvalue 15 cnull type=7 ival=0
+mvalue 16 cdata type=10 ival=0 n=8 data=1069547520,3221225472,1078984704,1056964608,1088421888,3214934016,1092091904,1082130432
+global 0 name=llvm.global_ctors type=8 value_type=7 as=0 init=16 const=0
+global 1 name=_ZL6kTable type=11 value_type=10 as=2 init=17 const=1
+function 0 name=k_table type=14 proto=0 value=2 nargs=3 first_arg=17 nblocks=1 ninsts=11 nvalues=30
+ fvalue 17 arg type=12 ival=0
+ fvalue 18 arg type=13 ival=1
+ fvalue 19 arg type=0 ival=2
+ fvalue 20 cfp type=9 ival=1073741824
+ fvalue 21 inst type=17 ival=0 inst=0
+ fvalue 22 inst type=12 ival=0 inst=1
+ fvalue 23 inst type=0 ival=0 inst=2
+ fvalue 24 inst type=0 ival=0 inst=3
+ fvalue 25 inst type=17 ival=0 inst=4
+ fvalue 26 inst type=18 ival=0 inst=5
+ fvalue 27 inst type=9 ival=0 inst=6
+ fvalue 28 inst type=9 ival=0 inst=7
+ fvalue 29 inst type=13 ival=0 inst=8
+ inst 0 cast sub=1 type=17 nops=1 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=21 bb=0 ops=19 blocks= idx=
+ inst 1 gep sub=0 type=12 nops=2 nblocks=0 nidx=0 align=0 flags=1 callee=0 value=22 bb=0 ops=17,21 blocks= idx=
+ inst 2 load sub=0 type=0 nops=1 nblocks=0 nidx=0 align=3 flags=0 callee=0 value=23 bb=0 ops=22 blocks= idx=
+ inst 3 binop sub=10 type=0 nops=2 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=24 bb=0 ops=23,5 blocks= idx=
+ inst 4 cast sub=1 type=17 nops=1 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=25 bb=0 ops=24 blocks= idx=
+ inst 5 gep sub=0 type=18 nops=3 nblocks=0 nidx=0 align=0 flags=1 callee=10 value=26 bb=0 ops=1,14,25 blocks= idx=
+ inst 6 load sub=0 type=9 nops=1 nblocks=0 nidx=0 align=3 flags=0 callee=0 value=27 bb=0 ops=26 blocks= idx=
+ inst 7 binop sub=2 type=9 nops=2 nblocks=0 nidx=0 align=0 flags=254 callee=0 value=28 bb=0 ops=27,20 blocks= idx=
+ inst 8 gep sub=0 type=13 nops=2 nblocks=0 nidx=0 align=0 flags=1 callee=9 value=29 bb=0 ops=18,21 blocks= idx=
+ inst 9 store sub=0 type=-1 nops=2 nblocks=0 nidx=0 align=3 flags=0 callee=0 value=-1 bb=0 ops=29,28 blocks= idx=
+ inst 10 ret sub=0 type=-1 nops=0 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=-1 bb=0 ops= blocks= idx=
+md 0 kind=0 str=wchar_size
+md 1 kind=0 str=air.max_device_buffers
+md 2 kind=0 str=air.max_constant_buffers
+md 3 kind=0 str=air.max_threadgroup_buffers
+md 4 kind=0 str=air.max_textures
+md 5 kind=0 str=air.max_read_write_textures
+md 6 kind=0 str=air.max_samplers
+md 7 kind=0 str=Apple metal version 31001.667 (metalfe-31001.667.2)
+md 8 kind=0 str=Metal
+md 9 kind=0 str=air.compile.denorms_disable
+md 10 kind=0 str=air.compile.fast_math_enable
+md 11 kind=0 str=air.compile.framebuffer_fetch_enable
+md 12 kind=0 str=air.buffer
+md 13 kind=0 str=air.location_index
+md 14 kind=0 str=air.read
+md 15 kind=0 str=air.address_space
+md 16 kind=0 str=air.arg_type_size
+md 17 kind=0 str=air.arg_type_align_size
+md 18 kind=0 str=air.arg_type_name
+md 19 kind=0 str=uint
+md 20 kind=0 str=air.arg_name
+md 21 kind=0 str=idx
+md 22 kind=0 str=air.read_write
+md 23 kind=0 str=float
+md 24 kind=0 str=out
+md 25 kind=0 str=air.thread_position_in_grid
+md 26 kind=0 str=i
+md 27 kind=1 type=0 value=3
+md 28 kind=1 type=0 value=4
+md 29 kind=1 type=0 value=5
+md 30 kind=1 type=0 value=6
+md 31 kind=1 type=0 value=7
+md 32 kind=1 type=0 value=8
+md 33 kind=1 type=0 value=9
+md 34 kind=1 type=0 value=10
+md 35 kind=1 type=0 value=11
+md 36 kind=1 type=0 value=12
+md 37 kind=1 type=0 value=13
+md 38 kind=1 type=15 value=2
+md 39 kind=2 n=3 ops=27,0,28
+md 40 kind=2 n=3 ops=29,1,30
+md 41 kind=2 n=3 ops=29,2,30
+md 42 kind=2 n=3 ops=29,3,30
+md 43 kind=2 n=3 ops=29,4,31
+md 44 kind=2 n=3 ops=29,5,32
+md 45 kind=2 n=3 ops=29,6,33
+md 46 kind=2 n=1 ops=7
+md 47 kind=2 n=3 ops=34,35,36
+md 48 kind=2 n=4 ops=8,37,36,36
+md 49 kind=2 n=1 ops=9
+md 50 kind=2 n=1 ops=10
+md 51 kind=2 n=1 ops=11
+md 52 kind=2 n=0 ops=
+md 53 kind=2 n=16 ops=36,12,13,36,27,14,15,27,16,28,17,28,18,19,20,21
+md 54 kind=2 n=16 ops=27,12,13,27,27,22,15,27,16,28,17,28,18,23,20,24
+md 55 kind=2 n=6 ops=34,25,18,19,20,26
+md 56 kind=2 n=3 ops=53,54,55
+md 57 kind=2 n=3 ops=38,52,56
+named 0 name=llvm.module.flags n=7 ops=39,40,41,42,43,44,45
+named 1 name=llvm.ident n=1 ops=46
+named 2 name=air.version n=1 ops=47
+named 3 name=air.language_version n=1 ops=48
+named 4 name=air.compile_options n=3 ops=49,50,51
+named 5 name=air.kernel n=1 ops=57

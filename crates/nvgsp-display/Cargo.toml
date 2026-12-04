@@ -1,0 +1,12 @@
+[package]
+name = "nvgsp-display"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Pure display logic from NVGspControl/NVDisplay: EDID, DPCD/AUX, mode + timing math, gamma LUT, cursor packing"
+publish = false
+
+# No dependencies: the crate is linked into a kernel-side staticlib later, so it
+# stays `no_std` outside of tests and allocates nothing.
+[dependencies]

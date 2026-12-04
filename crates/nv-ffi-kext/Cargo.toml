@@ -1,0 +1,27 @@
+[package]
+name = "nv-ffi-kext"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "nv_ffi_kext"
+# `staticlib` is what the kext build script links; `rlib` lets `cargo test`
+# build the host test harness from the same source (see docs/PORT-nv-ffi-kext.md).
+crate-type = ["staticlib", "rlib"]
+# The crate has no doc examples, and building the normal library for doctests
+# would need a panic strategy the dev profile does not have (a `no_std`
+# staticlib requires `panic = "abort"`, which only the release profile sets).
+doctest = false
+
+[dependencies]
+nvgsp-fw = { path = "../nvgsp-fw" }
+# `default-features = false` drops the crates' `std` feature. They still use
+# `alloc` internally, but no exported function in this crate reaches an
+# allocating path; see docs/PORT-nv-ffi-kext.md section 2.
+nvgsp-mem = { path = "../nvgsp-mem", default-features = false }
+nvgsp-va = { path = "../nvgsp-va", default-features = false }
+nvgsp-fifo = { path = "../nvgsp-fifo", default-features = false }
+
+# The release profile (panic = "abort", lto) lives in the workspace root; a
+# `[profile.release]` here would be ignored by cargo and only warn.

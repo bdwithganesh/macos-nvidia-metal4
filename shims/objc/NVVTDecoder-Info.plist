@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Compile-only shell plist for NVVTDecoder.bundle (shims/objc/NVVTDecoderShim.m).
+  Class ids, matching info and factory name are copied from the shipping decoder
+  (NVVTDecoder/Info.plist). Version strings are 0.0.0-shim, and the factory in
+  this shell refuses every session: no decoded frame can be produced.
+
+  No NSPrincipalClass here: a VideoToolbox decoder is a CoreMedia plug-in keyed by
+  CMClassID + CMFactoryFunction, not an ObjC principal class. The Metal bundle is
+  the one that uses NSPrincipalClass.
+-->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>NVVTDecoder</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.local.macosdevicelab.NVVTDecoder</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>NVVTDecoder</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.0.0-shim</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.0-shim</string>
+	<key>CFBundleGetInfoString</key>
+	<string>compile-only ObjC shell; decodeFrame NOT WIRED</string>
+	<key>CMClassImplementations</key>
+	<array>
+		<dict>
+			<key>CMClassID</key>
+			<string>com.apple.videotoolbox.videodecoder</string>
+			<key>CMClassImplementationID</key>
+			<string>org.local.macosdevicelab.videodecoder.h264.nvdec</string>
+			<key>CMClassImplementationName</key>
+			<string>H.264 NVDEC Decoder (shim)</string>
+			<key>CMClassImplementationVersion</key>
+			<integer>1</integer>
+			<key>CMExecutableArchitectures</key>
+			<array>
+				<string>x86_64</string>
+			</array>
+			<key>CMFactoryFunction</key>
+			<string>NVVT_H264_CreateInstance</string>
+			<key>CMManufacturer</key>
+			<string>NVIDIA NVDEC (macosdevicelab)</string>
+			<key>CMMatchingInfo</key>
+			<dict>
+				<key>VTCodecType</key>
+				<string>avc1</string>
+				<key>VTIsHardwareAccelerated</key>
+				<true/>
+				<key>VTRating</key>
+				<integer>400</integer>
+				<key>VTCodecName</key>
+				<string>H.264</string>
+				<key>VTDecoderName</key>
+				<string>NVIDIA NVDEC H.264 (shim)</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>CMClassID</key>
+			<string>com.apple.videotoolbox.videodecoder</string>
+			<key>CMClassImplementationID</key>
+			<string>org.local.macosdevicelab.videodecoder.hevc.nvdec</string>
+			<key>CMClassImplementationName</key>
+			<string>HEVC NVDEC Decoder (shim)</string>
+			<key>CMClassImplementationVersion</key>
+			<integer>1</integer>
+			<key>CMExecutableArchitectures</key>
+			<array>
+				<string>x86_64</string>
+			</array>
+			<key>CMFactoryFunction</key>
+			<string>NVVT_H264_CreateInstance</string>
+			<key>CMManufacturer</key>
+			<string>NVIDIA NVDEC (macosdevicelab)</string>
+			<key>CMMatchingInfo</key>
+			<dict>
+				<key>VTCodecType</key>
+				<string>hvc1</string>
+				<key>VTIsHardwareAccelerated</key>
+				<true/>
+				<key>VTRating</key>
+				<integer>400</integer>
+				<key>VTCodecName</key>
+				<string>HEVC</string>
+				<key>VTDecoderName</key>
+				<string>NVIDIA NVDEC HEVC (shim)</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

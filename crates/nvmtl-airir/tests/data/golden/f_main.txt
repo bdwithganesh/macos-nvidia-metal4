@@ -1,0 +1,126 @@
+module version=2 types=18 values=13 globals=0 functions=2 md=70 named=6
+type 0 float bits=32 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 1 vec bits=0 elem=0 count=4 as=0 packed=0 vararg=0 name=- members=
+type 2 vec bits=0 elem=0 count=2 as=0 packed=0 vararg=0 name=- members=
+type 3 opaque bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=struct._texture_2d_t members=
+type 4 ptr bits=0 elem=3 count=0 as=1 packed=0 vararg=0 name=- members=
+type 5 opaque bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=struct._sampler_t members=
+type 6 ptr bits=0 elem=5 count=0 as=2 packed=0 vararg=0 name=- members=
+type 7 func bits=0 elem=1 count=5 as=0 packed=0 vararg=0 name=- members=1,1,2,4,6
+type 8 ptr bits=0 elem=7 count=0 as=0 packed=0 vararg=0 name=- members=
+type 9 int bits=8 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 10 struct bits=0 elem=0 count=2 as=0 packed=0 vararg=0 name=- members=1,9
+type 11 int bits=1 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 12 int bits=32 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 13 vec bits=0 elem=12 count=2 as=0 packed=0 vararg=0 name=- members=
+type 14 func bits=0 elem=10 count=9 as=0 packed=0 vararg=0 name=- members=4,6,2,11,13,11,0,0,12
+type 15 ptr bits=0 elem=14 count=0 as=0 packed=0 vararg=0 name=- members=
+type 16 metadata bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+type 17 void bits=0 elem=0 count=0 as=0 packed=0 vararg=0 name=- members=
+mvalue 0 function type=8 ival=0
+mvalue 1 function type=15 ival=1
+mvalue 2 cint type=12 ival=1
+mvalue 3 cint type=12 ival=4
+mvalue 4 cint type=12 ival=7
+mvalue 5 cint type=12 ival=31
+mvalue 6 cint type=12 ival=128
+mvalue 7 cint type=12 ival=8
+mvalue 8 cint type=12 ival=16
+mvalue 9 cint type=12 ival=2
+mvalue 10 cint type=12 ival=5
+mvalue 11 cnull type=12 ival=0
+mvalue 12 cint type=12 ival=3
+function 0 name=f_main type=7 proto=0 value=0 nargs=5 first_arg=13 nblocks=1 ninsts=4 nvalues=25
+ fvalue 13 arg type=1 ival=0
+ fvalue 14 arg type=1 ival=1
+ fvalue 15 arg type=2 ival=2
+ fvalue 16 arg type=4 ival=3
+ fvalue 17 arg type=6 ival=4
+ fvalue 18 cint type=11 ival=-1
+ fvalue 19 cnull type=11 ival=0
+ fvalue 20 cnull type=13 ival=0
+ fvalue 21 cnull type=0 ival=0
+ fvalue 22 inst type=10 ival=0 inst=0
+ fvalue 23 inst type=1 ival=0 inst=1
+ fvalue 24 inst type=1 ival=0 inst=2
+ inst 0 call sub=0 type=10 nops=10 nblocks=0 nidx=0 align=0 flags=0 callee=14 value=22 bb=0 ops=1,16,17,15,18,20,19,21,21,11 blocks= idx=
+ inst 1 extractval sub=0 type=1 nops=1 nblocks=0 nidx=1 align=0 flags=0 callee=0 value=23 bb=0 ops=22 blocks= idx=0
+ inst 2 binop sub=2 type=1 nops=2 nblocks=0 nidx=0 align=0 flags=254 callee=0 value=24 bb=0 ops=23,14 blocks= idx=
+ inst 3 ret sub=0 type=-1 nops=1 nblocks=0 nidx=0 align=0 flags=0 callee=0 value=-1 bb=0 ops=24 blocks= idx=
+function 1 name=air.sample_texture_2d.v4f32 type=14 proto=1 value=1 nargs=0 first_arg=0 nblocks=0 ninsts=0 nvalues=0
+md 0 kind=0 str=wchar_size
+md 1 kind=0 str=air.max_device_buffers
+md 2 kind=0 str=air.max_constant_buffers
+md 3 kind=0 str=air.max_threadgroup_buffers
+md 4 kind=0 str=air.max_textures
+md 5 kind=0 str=air.max_read_write_textures
+md 6 kind=0 str=air.max_samplers
+md 7 kind=0 str=Apple metal version 31001.667 (metalfe-31001.667.2)
+md 8 kind=0 str=Metal
+md 9 kind=0 str=air.compile.denorms_disable
+md 10 kind=0 str=air.compile.fast_math_enable
+md 11 kind=0 str=air.compile.framebuffer_fetch_enable
+md 12 kind=0 str=air.render_target
+md 13 kind=0 str=air.arg_type_name
+md 14 kind=0 str=float4
+md 15 kind=0 str=air.position
+md 16 kind=0 str=air.center
+md 17 kind=0 str=air.no_perspective
+md 18 kind=0 str=air.arg_name
+md 19 kind=0 str=pos
+md 20 kind=0 str=air.arg_unused
+md 21 kind=0 str=air.fragment_input
+md 22 kind=0 str=generated(5colorDv4_f)
+md 23 kind=0 str=air.perspective
+md 24 kind=0 str=color
+md 25 kind=0 str=generated(2uvDv2_f)
+md 26 kind=0 str=float2
+md 27 kind=0 str=uv
+md 28 kind=0 str=air.texture
+md 29 kind=0 str=air.location_index
+md 30 kind=0 str=air.sample
+md 31 kind=0 str=texture2d<float, sample>
+md 32 kind=0 str=t
+md 33 kind=0 str=air.sampler
+md 34 kind=0 str=sampler
+md 35 kind=0 str=s
+md 36 kind=1 type=12 value=2
+md 37 kind=1 type=12 value=3
+md 38 kind=1 type=12 value=4
+md 39 kind=1 type=12 value=5
+md 40 kind=1 type=12 value=6
+md 41 kind=1 type=12 value=7
+md 42 kind=1 type=12 value=8
+md 43 kind=1 type=12 value=9
+md 44 kind=1 type=12 value=10
+md 45 kind=1 type=12 value=11
+md 46 kind=1 type=12 value=12
+md 47 kind=1 type=8 value=0
+md 48 kind=2 n=3 ops=36,0,37
+md 49 kind=2 n=3 ops=38,1,39
+md 50 kind=2 n=3 ops=38,2,39
+md 51 kind=2 n=3 ops=38,3,39
+md 52 kind=2 n=3 ops=38,4,40
+md 53 kind=2 n=3 ops=38,5,41
+md 54 kind=2 n=3 ops=38,6,42
+md 55 kind=2 n=1 ops=7
+md 56 kind=2 n=3 ops=43,44,45
+md 57 kind=2 n=4 ops=8,46,45,45
+md 58 kind=2 n=1 ops=9
+md 59 kind=2 n=1 ops=10
+md 60 kind=2 n=1 ops=11
+md 61 kind=2 n=5 ops=12,45,45,13,14
+md 62 kind=2 n=1 ops=61
+md 63 kind=2 n=9 ops=45,15,16,17,13,14,18,19,20
+md 64 kind=2 n=9 ops=36,21,22,16,23,13,14,18,24
+md 65 kind=2 n=9 ops=43,21,25,16,23,13,26,18,27
+md 66 kind=2 n=10 ops=46,28,29,45,36,30,13,31,18,32
+md 67 kind=2 n=9 ops=37,33,29,45,36,13,34,18,35
+md 68 kind=2 n=5 ops=63,64,65,66,67
+md 69 kind=2 n=3 ops=47,62,68
+named 0 name=llvm.module.flags n=7 ops=48,49,50,51,52,53,54
+named 1 name=llvm.ident n=1 ops=55
+named 2 name=air.version n=1 ops=56
+named 3 name=air.language_version n=1 ops=57
+named 4 name=air.compile_options n=3 ops=58,59,60
+named 5 name=air.fragment n=1 ops=69

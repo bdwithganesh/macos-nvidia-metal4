@@ -1,0 +1,18 @@
+[package]
+name = "nvaccel"
+description = "Pure logic from NVAccelerator: launch gate, AGDC attribute replies, flip/present pacing bookkeeping, stamp and vblank client rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+# No dependencies: every type here is integer/array/`Vec` bookkeeping. The IOKit
+# and IOAcceleratorFamily2 surface is behind `ports::AcceleratorPort`.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"

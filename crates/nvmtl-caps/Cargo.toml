@@ -1,0 +1,10 @@
+[package]
+name = "nvmtl-caps"
+description = "Metal family-advertisement and feature policy ported from NVMTLDriver/NVMTLFamilyGate.h and its NVMTLDevice.m / NVMTL4.m consumers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]

@@ -1,0 +1,13 @@
+[package]
+name = "nvdisplay-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Pure display-pipe policy from NVDisplay/NVFramebuffer: EDID mode table, hotplug state machine, gamma readback, cursor fallback, probe ordering"
+publish = false
+
+# No dependencies: this is the policy half of a kext-side staticlib, so it
+# allocates nothing and is `no_std` outside of tests. IOFramebuffer/IOGraphics
+# and the NVGspControl platform-function boundary are traits (`shim`).
+[dependencies]

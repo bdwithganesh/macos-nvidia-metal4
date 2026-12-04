@@ -1,0 +1,60 @@
+{
+  "schema": "nvbench.config.v1",
+  "note": "Copy this file to config.json and edit it. Every baseline value is a PLACEHOLDER: REPLACE WITH MEASURED BASELINE before using compare.py or reporting GOAL section 4 numbers.",
+  "baseline": {
+    "note": "REPLACE WITH MEASURED BASELINE. Put a complete nvbench.microbench.v1 document in baseline.json (measured on Windows 617.42 on this same RTX 4080 with equivalent workloads), or set inline to that document, or pass --baseline on the compare.py command line. The shipped file/inline values are not measurements.",
+    "file": "baseline.json",
+    "inline": null
+  },
+  "presentation": {
+    "refresh_hz": 60,
+    "note": "Set to the display mode actually tested: 60, 144 or 240. gpu_microbench's present window is 1280x720. For the GOAL 10-minute presentation gate run gpu_microbench with --soak-seconds 600 (or longer); a short benchmark run cannot prove zero drops over 10 minutes."
+  },
+  "thresholds": {
+    "compute_ratio_min": 0.9,
+    "bandwidth_ratio_min": 0.9,
+    "draw_ratio_min": 1.0,
+    "max_dropped_frames": 0,
+    "present_p99_ms_max_by_refresh_hz": {
+      "60": 18.1,
+      "144": 6.9,
+      "240": 4.2
+    },
+    "frame_budget_ms_by_refresh_hz": {
+      "60": 16.7,
+      "144": 6.9,
+      "240": 4.2
+    },
+    "cpu_submit_fraction_max": 0.25,
+    "max_command_buffer_errors": 0,
+    "required_tests": [
+      "buffer_fill",
+      "buffer_copy",
+      "gemm_fp32",
+      "gemm_fp16",
+      "draw_plain",
+      "draw_pipelined",
+      "present"
+    ],
+    "require_present": true,
+    "required_present_window_s": 600,
+    "min_present_fps": 0
+  },
+  "soak": {
+    "note": "GOAL asks for an 8 hour mixed soak (28800 s) and a 24 hour release soak. The value below is a short smoke default, not a GOAL claim. settle_s skips one-time startup allocations before RSS/VRAM sampling. max_vram_growth_mb is checked only if a VRAM counter is available; set require_vram_sample=true to make absence a failure.",
+    "duration_s": 120,
+    "sample_interval_s": 5,
+    "settle_s": 30,
+    "max_rss_growth_mb": 64,
+    "max_metal_alloc_growth_mb": 256,
+    "max_vram_growth_mb": 256,
+    "require_vram_sample": false,
+    "max_command_buffer_errors": 0,
+    "max_dropped_frames": 0,
+    "max_p99_present_ms": 18.1,
+    "min_present_fps": 55,
+    "require_present": true,
+    "hard_timeout_s": 600,
+    "min_elapsed_fraction": 0.95
+  }
+}

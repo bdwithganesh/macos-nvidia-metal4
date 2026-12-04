@@ -1,0 +1,10 @@
+[package]
+name = "nvhwd"
+description = "Hardware-only rendering gate: fallback taxonomy, telemetry, calibration-backed certification and run deltas for the macOS NVIDIA driver port"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]

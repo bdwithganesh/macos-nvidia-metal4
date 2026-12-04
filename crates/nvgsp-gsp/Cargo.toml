@@ -1,0 +1,9 @@
+[package]
+name = "nvgsp-gsp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "NVIDIA 615 GSP control protocol: msgq v2 framing, control ABI codec, typed RPC builders"
+
+[dependencies]

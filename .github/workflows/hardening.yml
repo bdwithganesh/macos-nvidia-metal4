@@ -1,0 +1,32 @@
+# Hardening CI.
+#
+# Windows is the host of record for the clippy baseline (generated on
+# Windows). macOS runs the same fmt/test/no_std/audit gates but skips the
+# clippy ratchet: clippy diagnostics are cfg-dependent and a Windows baseline
+# would report macOS-only keys as new. Add clippy-baseline-macos.txt and drop
+# `--skip-clippy` when the backlog is empty.
+name: hardening
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rust toolchain
+        run: rustup show active-toolchain
+      - name: hardening gates
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/ci.ps1 -Stats
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rust toolchain
+        run: rustup show active-toolchain
+      - name: hardening gates (clippy baseline is Windows-hosted)
+        run: bash scripts/ci.sh --skip-clippy --stats

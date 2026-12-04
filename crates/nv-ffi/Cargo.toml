@@ -1,0 +1,29 @@
+[package]
+name = "nv-ffi"
+description = "C ABI (staticlib/rlib) over nvgsp-fw, nvgsp-gsp and nvmtl-caps; implements shims/include/nv_gsp_fw.h, nv_gsp_control.h and nv_mtl_caps.h"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "nv_ffi"
+path = "src/lib.rs"
+# `staticlib` is what the kext / bundle links; `rlib` is what `cargo test`
+# and downstream Rust crates use.  Both are produced by `cargo build`.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+nvgsp-fw = { path = "../nvgsp-fw" }
+nvgsp-gsp = { path = "../nvgsp-gsp" }
+nvmtl-caps = { path = "../nvmtl-caps" }
+
+# NOTE ON panic = "abort"
+# ----------------------
+# Cargo profiles are owned by the workspace root, not by members: a
+# `[profile.release]` table here would be ignored with a warning.  The root
+# Cargo.toml already sets `panic = "abort"` in `[profile.release]`, so the
+# staticlib this crate produces in release mode aborts instead of unwinding.
+# A debug staticlib must be built with `-C panic=abort` explicitly; the exact
+# command is in docs/PORT-nv-ffi.md §4.

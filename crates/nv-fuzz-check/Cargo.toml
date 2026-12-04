@@ -1,0 +1,24 @@
+[package]
+name = "nv-fuzz-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Deterministic malformed-input robustness harness for every parser/builder in the workspace"
+
+# The harness library itself is std-only. The crates under test are only
+# needed by the integration tests in tests/, so they are dev-dependencies:
+# this keeps `cargo check -p nv-fuzz-check` dependency-free and avoids the
+# "unused crate dependency" warnings for the lib target.
+[dependencies]
+
+[dev-dependencies]
+nvgsp-fw = { path = "../nvgsp-fw" }
+nvgsp-gsp = { path = "../nvgsp-gsp" }
+nvgsp-video = { path = "../nvgsp-video" }
+nvgsp-display = { path = "../nvgsp-display" }
+nvgsp-fifo = { path = "../nvgsp-fifo" }
+nvgsp-userclient = { path = "../nvgsp-userclient" }
+nvmtl-air = { path = "../nvmtl-air" }
+nvprobe = { path = "../nvprobe" }

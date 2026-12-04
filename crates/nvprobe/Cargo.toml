@@ -1,0 +1,10 @@
+[package]
+name = "nvprobe"
+description = "Read-only NVFBProbe PCI/storage register survey and NVMSIProbe capability reporting, ported from the macOS NVIDIA probe kexts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]

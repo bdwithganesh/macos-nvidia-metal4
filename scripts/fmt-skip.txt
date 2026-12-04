@@ -1,0 +1,11 @@
+# Crates exempt from `cargo fmt --check` in CI.
+#
+# Every entry is debt owned by another lane, not a style decision. The CI
+# script prints this list on every run. Remove a line after its owner has run
+# `cargo fmt -p <crate>`; do not add a shipping crate to hide new churn.
+#
+# 2026-11-28:
+#   nv-fuzz-check  dev-only malformed-input harness, 59 diff hunks
+#   xtask          build/report helper (one long line), not linked into a driver
+nv-fuzz-check
+xtask

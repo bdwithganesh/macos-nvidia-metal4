@@ -1,0 +1,18 @@
+[package]
+name = "nvgsp-userclient"
+description = "Pure ABI-boundary model of IOAccelNVGspUserClient/NVGspControl: selector table, privilege and generation gates, argument rules, clientMemoryForType and package staging"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+# No dependencies: the crate is linked into a kernel-side staticlib later, so it
+# stays `no_std`-clean outside of tests and allocates nothing.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"

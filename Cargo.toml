@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+# ---------------------------------------------------------------------------
+# Release profiles (hardening policy: docs/HARDENING.md)
+#
+# Cargo profiles are workspace-global: a `[profile.*]` table in a member
+# manifest is ignored. This is why the staticlib crates do not set `panic`
+# themselves.
+#
+# `overflow-checks = true` is deliberate. Silent wrap in address, size, page
+# and register math is a correctness bug in a driver; aborting on overflow is
+# strictly better than programming the hardware with a wrapped value. Cost:
+# an add/sub/mul and a branch on integer arithmetic that cannot be proven
+# non-overflowing (typically low single-digit % on this workload). Panics from
+# overflow abort because `panic = "abort"`, so no unwinding crosses the C ABI.
+#
+# `debug = 1` keeps line tables in the kext staticlib. A kext cannot print a
+# Rust backtrace after `panic = "abort"`, but the symbolicated PC is what makes
+# a field abort diagnosable; `strip = "none"` keeps that possible.
+# ---------------------------------------------------------------------------
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+overflow-checks = true
+debug = 1
+strip = "none"
+
+# Staticlib profile linked into the kext. It inherits the policy above; the
+# table is explicit so a build script can name the profile and so a future
+# change to `release` cannot silently drop kext symbols.
+[profile.release-kext]
+inherits = "release"
+panic = "abort"
+overflow-checks = true
+debug = 1
+strip = "none"
+
+# User-space release for a packaged dylib/executable (Metal/VideoToolbox
+# bundles, CLI tools). Symbols and DWARF are stripped: the ABI is the exported
+# symbol set, and shipping a 100 MB debug image is not acceptable. Build the
+# `release` (or `release-kext`) profile first if a dSYM is needed for crash
+# symbolication; a stripped artifact cannot produce one.
+[profile.release-user]
+inherits = "release"
+panic = "abort"
+overflow-checks = true
+debug = 0
+strip = "symbols"

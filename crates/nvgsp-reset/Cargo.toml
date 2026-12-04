@@ -1,0 +1,20 @@
+[package]
+name = "nvgsp-reset"
+description = "Hardware-free port of NVGspControl reset/S3/FBSR ordering: gpuReset, auto-reset policy, PCIe FLR decision, sleep quiesce and SR step machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+# `nvgsp-fw` is reused, not duplicated: the WPR metadata (`WprMeta`), the radix
+# planner (`radix_layout`) and the bundled 570.144 AD10x Booter Unload blob
+# (`UNLOAD_AD10X` + `parse_booter_load`) all come from it.
+[dependencies]
+nvgsp-fw = { path = "../nvgsp-fw" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"

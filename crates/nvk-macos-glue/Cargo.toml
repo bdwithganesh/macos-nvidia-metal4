@@ -1,0 +1,10 @@
+[package]
+name = "nvk-macos-glue"
+description = "Pure port of the macOS-specific NVK glue: NVGspControl kext ABI, VK_KHR_display swapchain state machine, VK_EXT_metal_surface layer WSI, extension/feature gating and CAMetalLayer lifetime rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]

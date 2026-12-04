@@ -1,0 +1,27 @@
+[package]
+name = "nv-ffi-media"
+description = "C ABI (staticlib/rlib) over nvgsp-display, nvgsp-video and nvmtl-air; implements shims/include/nv_gsp_display.h, nv_gsp_video.h and nv_mtl_air.h"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "nv_ffi_media"
+path = "src/lib.rs"
+# `staticlib` is what the kext / bundle links; `rlib` is what `cargo test`
+# and downstream Rust crates use. Both are produced by `cargo build`.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+nvgsp-display = { path = "../nvgsp-display" }
+nvgsp-video = { path = "../nvgsp-video" }
+nvmtl-air = { path = "../nvmtl-air" }
+
+# NOTE ON panic = "abort"
+# ----------------------
+# Cargo profiles are owned by the workspace root, not by members. The root
+# Cargo.toml already sets `panic = "abort"` in `[profile.release]`, so the
+# staticlib this crate produces in release mode aborts instead of unwinding
+# across the C boundary.

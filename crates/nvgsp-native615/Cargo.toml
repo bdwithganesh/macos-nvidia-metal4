@@ -1,0 +1,19 @@
+[package]
+name = "nvgsp-native615"
+description = "Pure state machine of the native615 runtime: 16 client slots, client GR phase machine, fault attribution and cancel rules, clock/boost gates, VAS/PTE mapping plans"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+# No dependencies: this is the pure half of NVGspIsolation615.inc /
+# NVGspClientGr615.inc / NVGspNative615.inc. MMIO, DMA, IOKit and the RPC
+# transport stay in the shim that owns the lock and the registers.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "warn"

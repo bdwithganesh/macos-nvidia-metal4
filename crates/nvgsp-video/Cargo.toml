@@ -1,0 +1,34 @@
+[package]
+name = "nvgsp-video"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Safe no_std port of the NVDEC/NVENC video engine logic: H.264/HEVC bitstream parsers, DPB state, NVDEC/NVENC command builders and video-channel constants"
+
+[lib]
+name = "nvgsp_video"
+path = "src/lib.rs"
+
+# The library is `#![no_std]` and allocation-free: parsers borrow the caller's
+# bitstream, decoders live in caller-owned storage, builders write into
+# caller-provided slices. Integration tests (tests/) are ordinary std binaries.
+[features]
+default = []
+
+# The parsers, DPB state and builders are a line-by-line port of C: index loops,
+# long argument lists, explicit `Default` bodies and register-constant digit
+# grouping are kept so both sources can be read side by side. Test harnesses
+# also mirror the C check programs, hence the struct-literal patterns.
+[lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+unusual_byte_groupings = "allow"
+possible_missing_else = "allow"
+derivable_impls = "allow"
+needless_late_init = "allow"
+manual_memcpy = "allow"
+collapsible_if = "allow"
+field_reassign_with_default = "allow"
+drop_non_drop = "allow"
+unnecessary_map_or = "allow"

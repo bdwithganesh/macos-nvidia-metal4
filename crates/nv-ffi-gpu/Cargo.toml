@@ -1,0 +1,30 @@
+[package]
+name = "nv-ffi-gpu"
+description = "C ABI (staticlib/rlib) over nvaccel and nvdisplay-native; implements shims/include/nv_accel.h (42 functions) and nv_display.h (32 functions)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "nv_ffi_gpu"
+path = "src/lib.rs"
+# `staticlib` is what the kext / bundle links; `rlib` is what `cargo test`
+# and downstream Rust crates use. Both are produced by `cargo build`.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+nvaccel = { path = "../nvaccel" }
+nvdisplay-native = { path = "../nvdisplay-native" }
+
+# NOTE ON panic = "abort"
+# ----------------------
+# Cargo profiles are owned by the workspace root, not by members: a
+# `[profile.release]` table here would be ignored with a warning. The root
+# Cargo.toml sets `panic = "abort"` in `[profile.release]`, so the staticlib
+# built in release mode aborts instead of unwinding. A debug staticlib must be
+# built with `-C panic=abort` explicitly; see docs/PORT-nv-ffi-gpu.md.
+#
+# `nvaccel` is `std` (it uses `Vec` for property dictionaries and AGDC
+# overrides), so this crate is `std` as well and allocates on those two paths.
